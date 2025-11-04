@@ -1,0 +1,49 @@
+import java.util.Scanner;
+
+public class SimpleAIChatbot {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.println("🤖 ChatBot: Hello! I’m your AI assistant. Type 'bye' to exit.");
+
+        while (true) {
+            System.out.print("You: ");
+            String userInput = sc.nextLine().toLowerCase().trim();
+
+            // Exit condition
+            if (userInput.equals("bye")) {
+                System.out.println("🤖 ChatBot: Goodbye! Have a great day! 👋");
+                break;
+            }
+
+            // Basic NLP: remove punctuation
+            userInput = userInput.replaceAll("[^a-zA-Z0-9\\s]", "");
+
+            // Rule-based responses
+            if (userInput.contains("hello") || userInput.contains("hi")) {
+                System.out.println("🤖 ChatBot: Hi there! How can I help you today?");
+            } 
+            else if (userInput.contains("how are you")) {
+                System.out.println("🤖 ChatBot: I’m just a program, but I’m doing great! Thanks for asking 😊");
+            } 
+            else if (userInput.contains("your name")) {
+                System.out.println("🤖 ChatBot: I’m a simple AI Chatbot built in Java!");
+            } 
+            else if (userInput.contains("what can you do") || userInput.contains("help")) {
+                System.out.println("🤖 ChatBot: I can answer basic questions and help you learn Java or AI concepts.");
+            } 
+            else if (userInput.contains("java")) {
+                System.out.println("🤖 ChatBot: Java is an object-oriented programming language — fast, secure, and platform-independent!");
+            } 
+            else if (userInput.contains("ai") || userInput.contains("artificial intelligence")) {
+                System.out.println("🤖 ChatBot: Artificial Intelligence is the simulation of human intelligence in machines.");
+            } 
+            else if (userInput.contains("thank")) {
+                System.out.println("🤖 ChatBot: You’re welcome! 😊");
+            } 
+            else {
+                System.out.println("🤖 ChatBot: I’m not sure about that yet. Try asking something else!");
+            }
+        }
+        sc.close();
+    }
+}
